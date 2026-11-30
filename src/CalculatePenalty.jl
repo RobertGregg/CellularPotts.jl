@@ -90,13 +90,13 @@ function addPenalty!(cpm::CellPotts, PP::PerimeterPenalty)
    
     #Change the perimeters and recalculate penalty
     cpm.state.perimeters[σᵢ] += PP.Δpᵢ
-    cpm.state.perimeters[σⱼ] -= PP.Δpⱼ
+    cpm.state.perimeters[σⱼ] += PP.Δpⱼ
 
     targetPerimeter = addPenalty!(cpm, PP, σᵢ) + addPenalty!(cpm, PP, σⱼ)
 
     #Reset the perimeters (and space)
     cpm.state.perimeters[σᵢ] -= PP.Δpᵢ
-    cpm.state.perimeters[σⱼ] += PP.Δpⱼ
+    cpm.state.perimeters[σⱼ] -= PP.Δpⱼ
 
     #Change the target node back into the target node
     cpm.space.nodeIDs[node] = σⱼ
@@ -145,7 +145,7 @@ function perimeterLocal(space::CellSpace, n₀::T, σ::T) where T<: Integer
 end
 
 #Given a cellID calculate it's perimeter 
-function calcuatePerimeter(cpm::CellPotts, cellID::Int)
+function calculatePerimeter(cpm::CellPotts, cellID::Int)
 
     perimeter = 0
 
